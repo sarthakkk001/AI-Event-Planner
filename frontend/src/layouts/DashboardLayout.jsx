@@ -24,6 +24,7 @@ import {
   X,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import ThemeToggle from "../components/ui/ThemeToggle";
 import api from "../services/api";
 import { ROLE_LABELS } from "../utils/format";
 
@@ -308,6 +309,9 @@ export default function DashboardLayout() {
                 <Command className="inline h-2.5 w-2.5" />K
               </span>
             </form>
+
+            {/* Theme Switcher */}
+            <ThemeToggle />
 
             {/* Notifications */}
             <div className="relative" ref={notifRef}>

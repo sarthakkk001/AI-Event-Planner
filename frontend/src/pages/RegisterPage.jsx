@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Briefcase, Building2, Layers, Lock, Mail, User } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
+import ThemeToggle from "../components/ui/ThemeToggle";
 import { extractErrorMessage } from "../services/api";
 
 export default function RegisterPage() {
@@ -48,7 +49,10 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F7F8FA] p-6">
+    <div className="relative flex min-h-screen items-center justify-center bg-[#F7F8FA] p-6 dark:bg-navy-950">
+      <div className="absolute right-5 top-5">
+        <ThemeToggle />
+      </div>
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}

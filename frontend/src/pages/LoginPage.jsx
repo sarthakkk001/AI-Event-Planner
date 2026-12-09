@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Layers, Lock, Mail, ShieldAlert, Wrench } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
+import ThemeToggle from "../components/ui/ThemeToggle";
 import { extractErrorMessage } from "../services/api";
 
 const DEMO_ACCOUNTS = [
@@ -119,7 +120,10 @@ export default function LoginPage() {
       </div>
 
       {/* Right Sign-In Form */}
-      <div className="flex flex-1 items-center justify-center bg-[#F7F8FA] p-6 sm:p-12">
+      <div className="relative flex flex-1 items-center justify-center bg-[#F7F8FA] p-6 sm:p-12 dark:bg-navy-900">
+        <div className="absolute right-5 top-5">
+          <ThemeToggle />
+        </div>
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
