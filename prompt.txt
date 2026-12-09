@@ -1,0 +1,828 @@
+# prompt 1
+
+# PROJECT: THE AGENT TRIO – ENTERPRISE AI EVENT PLANNER
+
+Act as a senior full-stack software architect, enterprise UI/UX designer, AI engineer, and DevOps engineer.
+
+Build a complete, production-oriented, enterprise-grade AI Event Planner web application based on the problem statement provided.
+
+This is a high-level organizational platform intended for corporate companies, universities, institutions, conference organizers, and professional event management teams.
+
+Do not build a basic CRUD application or a simple AI chatbot. Build a sophisticated, interactive, intelligent event management platform with a coordinated three-agent AI architecture.
+
+## 1. TECHNOLOGY STACK
+
+Frontend:
+- React.js with Vite
+- JavaScript
+- Tailwind CSS
+- Framer Motion for animations
+- Lucide React icons
+- Recharts for analytics
+- React Router
+- Axios for API communication
+
+Backend:
+- Python Flask
+- Flask REST API architecture
+- SQLAlchemy ORM
+- Flask-Migrate
+- Flask-JWT-Extended for authentication
+- Flask-CORS
+- Pydantic or equivalent validation
+
+Database:
+- PostgreSQL
+- Use SQLAlchemy models and migrations.
+- Store all important event information, AI plans, budgets, tasks, users, agent reviews, and audit logs persistently.
+
+AI:
+- Integrate an LLM API through a configurable provider.
+- Implement three specialized AI agents.
+- Use structured JSON responses between agents.
+- Never expose API keys in frontend code.
+- Provide a deterministic fallback mode if the AI API is unavailable.
+
+Deployment:
+- Frontend and backend deployable on Render.
+- PostgreSQL hosted on Render.
+- Use environment variables.
+- Include production-ready configuration and deployment documentation.
+
+## 2. DESIGN AND USER EXPERIENCE
+
+Create an extremely professional enterprise SaaS interface.
+
+Design inspiration:
+- Linear
+- Notion
+- Stripe Dashboard
+- Modern enterprise analytics platforms
+
+Visual direction:
+- Premium dark navy and charcoal dashboard.
+- White and subtle grey surfaces.
+- Electric blue and violet accent colors.
+- Subtle gradients.
+- Glass-like effects only where appropriate.
+- Smooth transitions and micro-interactions.
+- Professional typography.
+- Consistent spacing and visual hierarchy.
+
+The design must be responsive on desktop, tablet, and mobile.
+
+Avoid generic templates, excessive gradients, unnecessary animations, and overcrowded interfaces.
+
+Create a polished experience with:
+- Collapsible sidebar.
+- Top navigation.
+- Search functionality.
+- Notification center.
+- User profile menu.
+- Breadcrumb navigation.
+- Loading skeletons.
+- Empty states.
+- Error states.
+- Toast notifications.
+- Confirmation dialogs.
+- Interactive charts.
+- Responsive tables.
+
+## 3. AUTHENTICATION AND ORGANIZATIONAL ACCESS
+
+Implement a secure authentication system.
+
+Features:
+- Registration and login.
+- JWT-based authentication.
+- Password hashing.
+- Logout.
+- Protected routes.
+- Forgot password architecture.
+- User profile management.
+
+Implement role-based access control:
+
+1. Organization Admin
+   - Manage organization.
+   - Manage users and permissions.
+   - View all events.
+   - View organizational analytics.
+   - Manage budgets and approvals.
+
+2. Event Manager
+   - Create and manage events.
+   - Generate AI event plans.
+   - Assign tasks.
+   - Manage schedules and budgets.
+   - Track event progress.
+
+3. Team Member
+   - View assigned tasks.
+   - Update task status.
+   - Add comments.
+   - Report issues.
+
+4. Viewer / Stakeholder
+   - View approved event plans.
+   - Access reports and dashboards.
+   - No editing permissions.
+
+Every user must only access data permitted by their organization and role.
+
+## 4. MAIN DASHBOARD
+
+Build an enterprise dashboard showing:
+
+Top-level KPI cards:
+- Total Events.
+- Upcoming Events.
+- Total Planned Budget.
+- Average Budget Utilization.
+- Pending Tasks.
+- High-Risk Events.
+
+Dashboard visualizations:
+- Monthly event distribution.
+- Planned versus actual budget.
+- Task completion percentage.
+- Event category distribution.
+- Budget allocation breakdown.
+- Agent review statistics.
+
+Additional sections:
+- Upcoming events.
+- Recent activities.
+- Pending approvals.
+- High-priority tasks.
+- AI-generated recommendations.
+
+All dashboard values must come from the database and update when event information changes.
+
+## 5. AI EVENT CREATION WIZARD
+
+Create a professional multi-step event creation wizard.
+
+Step 1: Event Information
+- Event name.
+- Event category.
+- Event description.
+- Event type: Corporate, Conference, College Fest, Workshop, Seminar, Birthday, Product Launch, Annual Meeting, Custom.
+- Event date.
+- Event start and end time.
+- Event location.
+- Expected number of guests.
+
+Step 2: Financial Planning
+- Total available budget.
+- Currency selection.
+- Budget flexibility.
+- Priority: Cost Optimization, Balanced, Premium Experience.
+
+Step 3: Requirements
+- Venue requirements.
+- Food and catering requirements.
+- Audio/visual equipment.
+- Transportation.
+- Accommodation.
+- Security.
+- Decorations.
+- Marketing and promotions.
+- Other custom requirements.
+
+Step 4: Review
+- Display all entered information.
+- Allow users to edit previous steps.
+- Confirm and generate the AI event plan.
+
+After submission, send event information to the Flask backend.
+
+## 6. THE THREE-AGENT AI ARCHITECTURE
+
+This is the core functionality of the entire project.
+
+Implement three independent specialized AI agents coordinated through a central orchestration service.
+
+AGENT 1: MASTER MIND – STRATEGIC PLANNER
+
+Responsibilities:
+- Analyze event requirements.
+- Break the event into logical activities.
+- Identify dependencies.
+- Create a complete event execution roadmap.
+- Assign priorities.
+- Estimate task durations.
+- Suggest task owners or required roles.
+- Identify important milestones.
+- Create an event timeline.
+
+Output:
+- Structured task list.
+- Event schedule.
+- Task dependencies.
+- Milestones.
+- Resource requirements.
+
+AGENT 2: WORKHORSE – EXECUTION SPECIALIST
+
+Responsibilities:
+- Process the Mastermind's execution plan.
+- Calculate estimated costs for each activity.
+- Distribute the available budget.
+- Suggest cost-efficient alternatives.
+- Estimate resource requirements.
+- Generate actionable checklists.
+- Create procurement and vendor requirement lists.
+- Estimate staffing requirements.
+- Identify missing operational requirements.
+
+Output:
+- Detailed budget allocation.
+- Expense categories.
+- Operational checklist.
+- Resource plan.
+- Vendor requirements.
+- Cost optimization recommendations.
+
+AGENT 3: DEVIL'S ADVOCATE – CRITICAL REVIEWER
+
+Responsibilities:
+- Independently review the plans generated by the other two agents.
+- Detect schedule conflicts.
+- Identify budget overruns.
+- Detect unrealistic deadlines.
+- Identify missing tasks.
+- Check resource shortages.
+- Identify operational and safety risks.
+- Find dependencies that may cause delays.
+- Evaluate whether the plan is practical.
+
+Output:
+- Risk assessment.
+- Identified mistakes.
+- Severity level.
+- Explanation of each issue.
+- Recommended correction.
+- Approval or rejection decision.
+
+AGENT COORDINATION WORKFLOW:
+
+1. Mastermind receives event requirements and generates the execution roadmap.
+2. Workhorse receives the roadmap and creates the budget and operational checklist.
+3. Devil's Advocate reviews the complete plan.
+4. If errors are detected, the orchestrator sends the relevant items back to the responsible agent for correction.
+5. The corrected plan is reviewed again.
+6. Continue until the plan passes validation or reaches a configurable maximum review limit.
+7. Display the final verified plan to the user.
+
+Important:
+- Do not simulate three agents using three different labels for the same response.
+- Implement separate agent modules with different responsibilities and system instructions.
+- Maintain structured communication between agents.
+- Save each agent's output and review history.
+- Include retry handling, timeout handling, and maximum review iterations.
+- Never claim that an AI-generated plan is guaranteed safe or fully verified.
+- If the review cannot be completed, clearly show the outstanding issues.
+
+## 7. AI EVENT PLAN RESULTS PAGE
+
+After the agents complete their work, display a comprehensive event planning workspace.
+
+Create these tabs:
+
+TAB 1: OVERVIEW
+- Event summary.
+- Total budget.
+- Expected guests.
+- Event date.
+- Overall completion.
+- Agent verification status.
+- Major recommendations.
+
+TAB 2: SMART SCHEDULE
+- Interactive event timeline.
+- Task start and end times.
+- Dependencies.
+- Task priorities.
+- Responsible team members.
+- Milestones.
+- Conflict indicators.
+
+TAB 3: BUDGET BREAKDOWN
+- Total allocated budget.
+- Remaining budget.
+- Category-wise expenses.
+- Interactive pie chart.
+- Budget comparison chart.
+- Estimated versus actual expenses.
+- Budget overrun warnings.
+- Cost optimization suggestions.
+
+TAB 4: SMART CHECKLIST
+- Interactive task checklist.
+- Mark tasks completed.
+- Assign team members.
+- Set deadlines.
+- Add task descriptions.
+- Set priority.
+- Filter by status.
+- Track task completion.
+
+TAB 5: AI RISK ANALYSIS
+- Agent review report.
+- Risk severity.
+- Identified problems.
+- Suggested solutions.
+- Unresolved warnings.
+- Final review status.
+
+TAB 6: TEAM AND RESOURCES
+- Team assignments.
+- Required staff.
+- Resource allocation.
+- Vendor requirements.
+- Procurement checklist.
+
+## 8. LIVE EVENT MANAGEMENT
+
+The event plan must not remain a static AI-generated document.
+
+Implement complete event management functionality.
+
+Users should be able to:
+- Create events.
+- Edit events.
+- Delete events.
+- Duplicate events.
+- View event details.
+- Update event status.
+- Update actual expenses.
+- Edit schedules.
+- Add, edit, and delete tasks.
+- Assign tasks.
+- Update task progress.
+- Add comments.
+- Track completion.
+- Recalculate budget utilization.
+
+Event statuses:
+- Draft.
+- AI Planning.
+- Awaiting Approval.
+- Approved.
+- In Progress.
+- Completed.
+- Cancelled.
+
+Add an approval workflow:
+- Event manager submits the generated plan.
+- Organization admin reviews it.
+- Admin can approve or request revisions.
+- All approval actions are recorded.
+
+## 9. ADVANCED ORGANIZATIONAL FEATURES
+
+Implement these features to make the platform useful for real organizations:
+
+A. Multi-event management
+- Manage multiple events simultaneously.
+- Compare events.
+- View upcoming events.
+- Detect overlapping event dates and resource conflicts.
+
+B. Smart notifications
+- Upcoming deadlines.
+- Overdue tasks.
+- Budget warnings.
+- Pending approvals.
+- Event date reminders.
+- Unresolved critical risks.
+
+C. Financial intelligence
+- Track planned and actual expenses.
+- Identify overspending.
+- Show remaining funds.
+- Generate expense summaries.
+
+D. Reports and exports
+- Download event plans as PDF.
+- Export budget as CSV.
+- Export task checklist.
+- Generate executive summary reports.
+- Generate an AI risk assessment report.
+
+E. Audit logs
+- Record important user activities.
+- Track event changes.
+- Track approvals.
+- Track budget modifications.
+- Track task status changes.
+
+F. Organization settings
+- Organization profile.
+- Team management.
+- User roles.
+- Currency preferences.
+- Notification preferences.
+
+## 10. DATABASE DESIGN
+
+Create normalized PostgreSQL database models for:
+
+- organizations
+- users
+- organization_members
+- events
+- event_requirements
+- schedules
+- tasks
+- task_assignments
+- budget_categories
+- budget_items
+- actual_expenses
+- ai_agent_runs
+- ai_agent_reviews
+- risk_assessments
+- approvals
+- notifications
+- comments
+- audit_logs
+- resources
+- vendors
+
+Use appropriate:
+- Primary keys.
+- Foreign keys.
+- Relationships.
+- Unique constraints.
+- Indexes.
+- Created and updated timestamps.
+- Cascading rules where appropriate.
+
+Use database migrations.
+
+Do not use in-memory storage or local JSON files as the primary database.
+
+## 11. BACKEND API ARCHITECTURE
+
+Build REST APIs with proper validation and error handling.
+
+Authentication:
+- POST /api/auth/register
+- POST /api/auth/login
+- GET /api/auth/me
+
+Organizations:
+- GET /api/organizations
+- POST /api/organizations
+- GET /api/organizations/:id
+- PUT /api/organizations/:id
+
+Events:
+- GET /api/events
+- POST /api/events
+- GET /api/events/:id
+- PUT /api/events/:id
+- DELETE /api/events/:id
+- POST /api/events/:id/generate-plan
+- GET /api/events/:id/plan
+
+AI:
+- POST /api/ai/plan
+- GET /api/ai/runs/:id
+- GET /api/ai/runs/:id/reviews
+
+Tasks:
+- GET /api/events/:id/tasks
+- POST /api/events/:id/tasks
+- PUT /api/tasks/:id
+- DELETE /api/tasks/:id
+
+Budget:
+- GET /api/events/:id/budget
+- POST /api/events/:id/budget
+- PUT /api/budget-items/:id
+
+Approvals:
+- POST /api/events/:id/submit
+- POST /api/events/:id/approve
+- POST /api/events/:id/request-revision
+
+Reports:
+- GET /api/events/:id/report
+- GET /api/events/:id/export
+
+Notifications:
+- GET /api/notifications
+- PUT /api/notifications/:id/read
+
+Use consistent JSON responses, HTTP status codes, authentication, authorization, and pagination.
+
+## 12. SECURITY AND RELIABILITY
+
+Implement:
+- Secure password hashing.
+- JWT authentication.
+- Role-based authorization.
+- Organization-level data isolation.
+- Input validation.
+- SQL injection protection through ORM.
+- CORS restrictions.
+- Environment-based secrets.
+- Rate limiting for sensitive endpoints.
+- Secure error handling.
+- File upload validation if uploads are implemented.
+- Audit logging.
+
+Never store passwords in plain text.
+Never hardcode API keys or database credentials.
+Never expose stack traces or secrets in production responses.
+
+## 13. DEMO AND TESTING
+
+Provide a realistic demonstration environment.
+
+Create optional demo seed data:
+- One sample organization.
+- One organization admin.
+- One event manager.
+- A few team members.
+- Multiple example events.
+- Sample schedules and budgets.
+- Sample tasks and agent reviews.
+
+Include:
+- A demo corporate conference.
+- A college technical festival.
+- A professional workshop.
+
+Create backend API tests and frontend integration checks.
+
+Test:
+- Registration and login.
+- Event creation.
+- AI plan generation.
+- Agent review and correction.
+- Budget calculations.
+- Task management.
+- Approval workflow.
+- Organization-level access restrictions.
+
+## 14. RENDER DEPLOYMENT REQUIREMENTS
+
+The complete application must be deployable on Render.
+
+Recommended architecture:
+
+Frontend:
+- Render Static Site.
+- Build command: npm install && npm run build
+- Publish directory: dist
+
+Backend:
+- Render Web Service.
+- Build command: pip install -r requirements.txt
+- Start command: gunicorn run:app
+
+Database:
+- Render PostgreSQL.
+- Connect using the internal database URL when frontend/backend services are hosted on Render in the same region.
+
+Use environment variables:
+
+DATABASE_URL
+SECRET_KEY
+JWT_SECRET_KEY
+AI_API_KEY
+AI_MODEL
+FRONTEND_URL
+FLASK_ENV
+
+Never commit .env files.
+
+Important deployment requirements:
+- Read DATABASE_URL from environment variables.
+- Support PostgreSQL connection URL normalization when required.
+- Configure Flask to listen on 0.0.0.0 and the Render-provided PORT.
+- Configure production CORS.
+- Run database migrations during deployment using a safe release/startup procedure.
+- Include a production WSGI entry point.
+- Add a health-check endpoint at /api/health.
+- Configure React API requests through VITE_API_BASE_URL.
+- Do not use localhost URLs in production.
+- Do not rely on local filesystem persistence.
+- Include a .env.example file.
+- Include Render deployment instructions.
+- Add SPA routing fallback for React.
+- Ensure the backend can connect to PostgreSQL after deployment.
+
+## 15. PROJECT STRUCTURE
+
+Organize the project cleanly:
+
+frontend/
+  src/
+    components/
+    pages/
+    layouts/
+    features/
+    services/
+    hooks/
+    context/
+    utils/
+    assets/
+
+backend/
+  app/
+    agents/
+      mastermind.py
+      workhorse.py
+      devils_advocate.py
+    orchestration/
+      coordinator.py
+    models/
+    routes/
+    services/
+    schemas/
+    utils/
+  migrations/
+  config.py
+  run.py
+  requirements.txt
+
+.env.example
+.gitignore
+README.md
+
+## 16. IMPLEMENTATION INSTRUCTIONS
+
+Follow these instructions carefully:
+
+1. First inspect the existing project directory before modifying files.
+2. Create the complete project structure.
+3. Build the database models and migrations.
+4. Implement authentication and organization-level authorization.
+5. Implement backend event management APIs.
+6. Implement the three-agent architecture and orchestration workflow.
+7. Connect the AI agents with the PostgreSQL database through backend services.
+8. Build the React frontend and professional dashboard.
+9. Integrate every frontend feature with working backend APIs.
+10. Implement analytics, reports, approvals, and notifications.
+11. Test all major workflows.
+12. Fix all errors before considering the project complete.
+13. Prepare the application for Render deployment.
+
+IMPORTANT DEVELOPMENT RULES:
+
+- Do not create only a frontend prototype.
+- Do not use fake buttons or non-functional UI elements.
+- Do not hardcode dashboard statistics.
+- Do not use mock AI responses as the default production behavior.
+- Do not use SQLite.
+- Do not store important application data in browser localStorage.
+- Do not put AI API keys in React.
+- Do not leave major modules unfinished.
+- Do not claim an integration is complete until it has been tested.
+- Keep code modular, reusable, maintainable, and documented.
+- Use realistic sample data only for the optional demo environment.
+- Implement graceful loading, empty, error, and retry states.
+
+FINAL OBJECTIVE:
+
+Deliver a complete, professional, interactive, secure, and deployable Enterprise AI Event Planner powered by three coordinated AI agents.
+
+The final product must allow an organization to create an event, generate a strategic plan, allocate its budget, create an actionable checklist, detect mistakes through independent AI review, approve the plan, manage execution, and monitor progress through a centralized dashboard.
+
+Prioritize functional completeness, AI agent collaboration, organizational usefulness, and premium enterprise-grade user experience.
+
+# prompt 2
+
+## Project Enhancement & Optimization Requirements
+
+Act as a senior full-stack developer, product architect, UI/UX designer, and hackathon evaluator. Review the entire existing project and transform it into a polished, professional, feature-rich, and deployment-ready platform suitable for real-world organizational use and competitive hackathon evaluation.
+
+### 1. Project Audit and Optimization
+- Thoroughly analyze the existing project structure, source code, database, and implemented functionalities.
+- Identify and remove unnecessary, redundant, unused, duplicate, or irrelevant files, components, dependencies, and code.
+- Preserve all essential functionality and existing working features.
+- Refactor poorly structured code and improve maintainability, performance, security, and scalability.
+- Ensure that removing unnecessary files does not break existing functionality.
+- Optimize the database schema and remove unused tables, fields, and redundant records only after verifying that they are not required.
+
+### 2. Introduce a Volunteer & Paid Opportunity Module
+
+I propose introducing a dedicated **Volunteer & Paid Opportunities Module** that connects organizations with individuals who want to contribute their skills, time, and services.
+
+Evaluate this concept from a real-world impact and hackathon-winning perspective. If it adds meaningful value to the platform, implement it as a core feature with the following capabilities.
+
+**For Organizations:**
+- Create and publish volunteer opportunities and paid assignments.
+- Specify required skills, responsibilities, location, duration, availability, and expected compensation.
+- Choose between unpaid volunteering, stipend-based opportunities, and fixed-payment assignments.
+- Review applications and shortlist suitable candidates.
+- Accept or reject applications.
+- Track assigned volunteers, task progress, and completion.
+- Provide feedback, ratings, and digital participation certificates.
+
+**For Users / Volunteers:**
+- Browse available opportunities.
+- Filter opportunities by skills, location, category, duration, and compensation.
+- Apply for volunteer positions or paid assignments.
+- Create a professional profile highlighting skills, experience, and availability.
+- Track application status and assigned tasks.
+- Submit work completion evidence.
+- Receive verified certificates and organization feedback.
+- View their participation history and earned compensation.
+
+**Important:** Clearly distinguish between unpaid volunteering and paid work. Compensation must be transparent, and organizations must specify payment terms before applications are accepted.
+
+### 3. Additional High-Impact Features
+
+Evaluate and implement the following ideas where they genuinely improve the platform:
+
+**A. AI-Powered Volunteer Matching**
+- Recommend suitable volunteers based on skills, experience, interests, location, and availability.
+- Calculate a compatibility score for each opportunity.
+- Help organizations identify the most relevant candidates.
+
+**B. Organization Verification System**
+- Introduce organization verification through document submission and admin approval.
+- Display verified organization badges.
+- Reduce fake opportunities and fraudulent recruitment.
+
+**C. Smart Opportunity Recommendation**
+- Recommend opportunities based on user profiles, previous participation, and interests.
+- Provide personalized suggestions.
+
+**D. Impact Analytics Dashboard**
+- Display total volunteers, completed assignments, active opportunities, and organizational participation.
+- Track hours contributed, funds distributed, and community impact.
+- Provide visual charts and downloadable reports.
+
+**E. Trust & Safety System**
+- Introduce reporting and complaint mechanisms.
+- Allow users to report suspicious organizations or opportunities.
+- Add application and assignment history.
+- Include admin moderation and dispute management.
+
+### 4. Professional UI/UX Improvements
+
+Redesign and refine the interface to deliver a premium, modern, enterprise-level experience.
+
+Requirements:
+- Clean and professional visual hierarchy.
+- Modern dashboard layouts with meaningful data visualizations.
+- Responsive design for desktop, tablet, and mobile.
+- Smooth transitions, subtle animations, and interactive components.
+- Professional typography, consistent spacing, and cohesive color schemes.
+- Well-designed cards, tables, filters, forms, and navigation.
+- Meaningful empty states, loading indicators, and error messages.
+- Role-specific dashboards for users, organizations, and administrators.
+
+Avoid unnecessary animations, excessive gradients, cluttered layouts, and decorative features that reduce usability.
+
+### 5. Technical Requirements
+
+- Preserve the existing technology stack and project architecture unless a change is technically necessary.
+- Maintain clean frontend-backend separation.
+- Implement secure authentication and role-based access control.
+- Validate inputs on both frontend and backend.
+- Ensure secure database operations and prevent unauthorized data access.
+- Implement proper API error handling and loading states.
+- Optimize database queries and application performance.
+- Keep all secrets and credentials in environment variables.
+- Ensure compatibility with the existing PostgreSQL database.
+
+### 6. Hackathon-Level Product Differentiation
+
+Do not simply add features to increase the feature count. Focus on solving genuine problems faced by organizations and people looking for meaningful volunteering and paid opportunities.
+
+Prioritize:
+1. AI-powered volunteer-to-opportunity matching.
+2. Verified organizations and trusted opportunities.
+3. Transparent paid and unpaid opportunity management.
+4. Measurable community impact.
+5. Seamless organization and volunteer collaboration.
+
+The platform should demonstrate measurable social value, practical usability, technical innovation, and a clear differentiation from conventional job portals and volunteer listing websites.
+
+### 7. Implementation Instructions
+
+- First audit the complete existing project.
+- Prepare a clear list of unnecessary files and proposed improvements.
+- Evaluate the proposed features and prioritize them based on real-world value.
+- Implement the selected features completely, including frontend, backend, APIs, and PostgreSQL integration.
+- Do not create dummy buttons or non-functional interface elements.
+- Do not replace existing working features with static mockups.
+- Test all major workflows, user roles, API endpoints, database operations, and error scenarios.
+- Fix all critical bugs before completion.
+- Update the README with setup instructions, environment variables, database configuration, and deployment steps.
+- Ensure the complete project is production-oriented and ready for deployment on Render.
+
+### Final Objective
+
+Transform the existing project into a trustworthy, intelligent, scalable, and impactful organizational platform that connects organizations with volunteers and paid contributors.
+
+The final product should have a clear competitive advantage, a professional user experience, meaningful AI integration, and demonstrable real-world impact.
+
+**Important:** Make decisions like an experienced product architect. If you identify an idea that could create more impact than the proposed features, suggest and implement it when technically feasible and genuinely valuable. Prioritize quality, functionality, and innovation over simply adding more features.
