@@ -7,10 +7,11 @@ databases:
 services:
   - type: web
     name: agent-trio-api
+    plan: free
     runtime: python
     rootDir: backend
     buildCommand: pip install -r requirements.txt && flask --app run:app db upgrade
-    startCommand: gunicorn run:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    startCommand: gunicorn run:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
     healthCheckPath: /api/health
     envVars:
       - key: FLASK_ENV
