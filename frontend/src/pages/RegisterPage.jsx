@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Briefcase, Building2, Layers, Lock, Mail, User } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
+import Footer from "../components/ui/Footer";
 import ThemeToggle from "../components/ui/ThemeToggle";
 import { extractErrorMessage } from "../services/api";
 
@@ -210,6 +211,7 @@ export default function RegisterPage() {
             Sign in
           </Link>
         </p>
+        <Footer compact />
       </motion.div>
     </div>
   );

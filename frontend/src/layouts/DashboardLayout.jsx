@@ -24,6 +24,7 @@ import {
   X,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import Footer from "../components/ui/Footer";
 import ThemeToggle from "../components/ui/ThemeToggle";
 import api from "../services/api";
 import { ROLE_LABELS } from "../utils/format";
@@ -448,6 +449,7 @@ export default function DashboardLayout() {
         <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>
+        <Footer />
       </div>
     </div>
   );
